@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRA Developers (SMC-Private) Limited</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <style>
+        /* Reset and Core Rules */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary-gold: #c29d53;
+            --navy-dark: #0b132b;
+            --slate-gray: #4a5568;
+            --light-bg: #f7fafc;
+            --border-color: #e2e8f0;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--navy-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(11, 19, 43, 0.98);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 20px;
+        }
+
+        .logo a {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--primary-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            margin-left: 28px;
+            text-decoration: none;
+            color: #e2e8f0;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            color: var(--primary-gold);
+        }
+
+        .toggle-btn {
+            display: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 90vh;
+            background: linear-gradient(135deg, rgba(11,19,43,0.95) 0%, rgba(26,37,68,0.85) 100%), url('https://images.unsplash.com/photo-1503387263859-54d51c0cd440?q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 46px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            max-width: 750px;
+            margin: 0 auto 35px auto;
+            opacity: 0.85;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--primary-gold);
+            color: var(--navy-dark);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #b08c42;
+            color: var(--white);
+            transform: translateY(-1px);
+        }
+
+        /* Base Section Config */
+        section {
+            padding: 90px 0;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 45px;
+            color: var(--navy-dark);
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--primary-gold);
+            margin: 12px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* About Section & FBR Verification Panel */
+        .about-section {
+            background-color: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: flex-start;
+        }
+
+        .about-text p {
+            color: var(--slate-gray);
+            margin-bottom: 18px;
+            font-size: 16px;
+        }
+
+        .verification-box {
+            background-color: var(--light-bg);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--navy-dark);
+            padding: 25px;
+            border-radius: 4px;
+            margin-top: 30px;
+        }
+
+        .verification-box h4 {
+            font-size: 16px;
+            color: var(--navy-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .verification-box ul {
+            list-style: none;
+        }
+
+        .verification-box ul li {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: var(--slate-gray);
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        .verification-box ul li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .about-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background-color: #fffaf0;
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 6px;
+            border: 1px solid #feebc8;
+        }
+
+        .stat-card h3 {
+            font-size: 32px;
+            color: var(--primary-gold);
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: var(--navy-dark);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--light-bg);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .contact-sub {
+            text-align: center;
+            color: var(--slate-gray);
+            margin-top: -35px;
+            margin-bottom: 50px;
+            font-size: 16px;
+        }
+
+        .contact-info-centered {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .info-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 6px;
+            flex: 1;
+            min-width: 280px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .info-card i {
+            font-size: 26px;
+            color: var(--primary-gold);
+            background-color: #fffaf0;
+            padding: 14px;
+            border-radius: 6px;
+        }
+
+        .info-card h4 {
+            font-size: 18px;
+            color: var(--navy-dark);
+            margin-bottom: 8px;
+        }
+
+        .info-card p {
+            color: var(--slate-gray);
+            font-size: 15px;
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: var(--navy-dark);
+            color: #a0aec0;
+            padding: 40px 20px;
+            font-size: 14px;
+            border-top: 1px solid #1a202c;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-socials a {
+            color: #a0aec0;
+            margin-left: 20px;
+            font-size: 18px;
+            transition: color 0.2s ease;
+        }
+
+        .footer-socials a:hover {
+            color: var(--primary-gold);
+        }
+
+        /* Responsive Rulesets */
+        @media(max-width: 992px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media(max-width: 768px) {
+            .toggle-btn {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                width: 100%;
+                background-color: var(--navy-dark);
+                padding: 20px 0;
+                border-top: 1px solid #1a202c;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links li {
+                text-align: center;
+                margin: 12px 0;
+            }
+            .nav-links li a {
+                margin-left: 0;
+            }
+            .hero-content h1 {
+                font-size: 30px;
+            }
+            .hero-content p {
+                font-size: 15px;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-socials {
+                margin-top: 10px;
+            }
+            .footer-socials a {
+                margin: 0 10px;
+            }
+            .contact-info-centered {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo"><a href="#">MRA <span>Developers</span></a></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">Corporate Profile</a></li>
+                <li><a href="#contact">Contact Location</a></li>
+            </ul>
+            <div class="toggle-btn" id="toggleBtn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h1>Engineering Exquisite Modern Living Spaces</h1>
+            <p>MRA Developers (SMC-Private) Limited specializes in elite infrastructure planning, high-end residential conceptual architectures, and flawless structural executions.</p>
+            <a href="#about" class="btn-primary">View Corporate Profile</a>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>About The Corporate Body</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Who We Are</h3>
+                    <p>We are a certified corporate framework built upon industrial precision and state-of-the-art spatial styling. From custom layout drafts to extensive 3D dimensional plans, our blueprints transform structural engineering concepts into reality.</p>
+                    <p>Our operation model centers around exact compliance, elite software systems (AutoCAD/Revit standard layouts), and top-tier project management matrices to safely scale residential projects.</p>
+                    
+                    <div class="verification-box">
+                        <h4><i class="fa-solid fa-certificate"></i> Official FBR Registration Records</h4>
+                        <ul>
+                            <li><strong>Company Name:</strong> MRA DEVELOPERS ( SMC-PRIVATE ) LIMITED</li>
+                            <li><strong>Registration No:</strong> 0298927</li>
+                            <li><strong>Incorporation No:</strong> 850409307</li>
+                            <li><strong>Incorporation Date:</strong> 30-June-2025</li>
+                            <li><strong>Activity Type:</strong> Commercial Business / Development</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <h3>FBR Reg</h3>
+                        <p>0298927 Active</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Incorporated</h3>
+                        <p>Islamabad Region</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Corporate Headquarters</h2>
+            <p class="contact-sub">Official physical locations and fiscal registry presence.</p>
+            
+            <div class="contact-info-centered">
+                <div class="info-card">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <div>
+                        <h4>Registered Address</h4>
+                        <p>Flat 4 Block 17 Sector G-11/3 Islamabad, 44000 Pakistan</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <div>
+                        <h4>Tax Office Jurisdiction</h4>
+                        <p>CRO Islamabad, Inland Revenue Services</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 MRA Developers (SMC-Private) Limited. All Rights Reserved.</p>
+            <div class="footer-socials">
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile drawer panel logic setup
+        const toggleBtn = document.getElementById('toggleBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        toggleBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            
+            const icon = toggleBtn.querySelector('i');
+            if(icon.classList.contains('fa-bars')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Auto collapse drawer on route execution selection
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = toggleBtn.querySelector('i');
+                if(icon) {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
